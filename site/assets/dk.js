@@ -25,6 +25,29 @@
 
   /* ---- projects ---- */
   const DATA = {
+    bananalens: {
+      name: 'BananaLens', en: '画风提示词 · Nano Banana',
+      desc: '把笔触、排线和留白写进提示词。下面是这套方法的 JOJO 试画。',
+      url: 'https://github.com/ToTXoX/BananaLens', action: '看项目', host: 'GitHub',
+      previews: [
+        { src: 'comics/jojo-before', label: '前期试画', alt: '蓝色西装的褶皱带有柔和的明暗过渡' },
+        { src: 'comics/jojo-after', label: '后续试画', alt: '手指与袖口周围增加了浓黑的阴影' }
+      ]
+    },
+    'manga-pen': {
+      name: 'Manga Pen', en: 'AGENT-MANGA-TOOLS · MyPaint',
+      desc: '用代码控制笔压和倾角，从草稿画到黑白线稿，还能逐笔回放。',
+      url: 'https://github.com/ToTXoX/agent-manga-tools', action: '看项目', host: 'GitHub',
+      previews: [
+        { src: 'tools/pause.png', label: '片刻', alt: '长发女孩坐在长椅上，一手托着热饮' },
+        { src: 'tools/writing.png', label: '握笔', alt: '握着铅笔在纸上画线的手部练习' }
+      ]
+    },
+    'nano-flow': {
+      name: 'Nano Flow', en: 'NANO-FLOW-CLI · Chrome / Edge',
+      desc: '连接已登录的 Google Flow 项目，让本机 Agent 生图并保存为 PNG。',
+      url: 'https://github.com/ToTXoX/nano-flow-cli', action: '看项目', host: 'GitHub'
+    },
     zuzu: {
       name: '庭院日和', en: 'ZUZU · GARDEN DAYS',
       desc: '水跃鱼的庭院小游戏，消磨时光。',
@@ -75,8 +98,10 @@
 
   const previews = $('previews'), viewer = $('viewer');
   let page = 0;
-  const imagePath = (key, index, size = '') =>
-    'assets/comics/' + key + (index ? '-after' : '-before') + size + '.webp';
+  function imagePath(key, index, size = '') {
+    const src = DATA[key].previews[index].src || 'comics/' + key + (index ? '-after' : '-before');
+    return 'assets/' + (src.endsWith('.png') ? src : src + size + '.webp');
+  }
   function view(index) {
     const work = DATA[current];
     const count = work.previews.length;
@@ -192,6 +217,8 @@
     $('i-name').textContent = d.name;
     $('i-en').textContent = d.en;
     $('i-desc').textContent = d.desc;
+    detail.classList.toggle('tool', shelf.id === 'tools');
+    $('flow-demo').hidden = $('release').hidden = key !== 'nano-flow';
     renderPreviews(key, d.previews);
     $('i-chips').replaceChildren(...(d.chips || []).map((c) => Object.assign(document.createElement('li'), { textContent: c })));
     $('i-link').href = d.url;

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DK集市</title>
-<meta name="description" content="DK 集市，收录漫画生成、小游戏和插件。翻看漫画原稿，试玩庭院日和、二呜兄弟，或体验冒冒插件。">
+<meta name="description" content="DK 集市，收录 BananaLens、Manga Pen、Nano Flow 三款 AI 工具，以及漫画生成、小游戏和插件作品。">
 <meta name="theme-color" content="#E4D9BF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DK集市">
-<meta property="og:description" content="DK 集市，收录漫画生成、小游戏和插件。翻看漫画原稿，试玩庭院日和、二呜兄弟，或体验冒冒插件。">
+<meta property="og:description" content="DK 集市，收录 BananaLens、Manga Pen、Nano Flow 三款 AI 工具，以及漫画生成、小游戏和插件作品。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,10 @@
       <div class="inside" id="inside" inert>
         <div class="shelves">
           <div class="switcher" role="group" aria-label="切换货架">
-            <button type="button" aria-controls="comics" aria-pressed="true">
+            <button type="button" aria-controls="tools" aria-pressed="true">
+              <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 4h18v14H3zM7 9l3 2-3 2m6 0h4M9 4V2h6v2"/></svg>AI 工具
+            </button>
+            <button type="button" aria-controls="comics" aria-pressed="false">
               <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M12 5Q8 2 2 3V17Q8 16 12 19Q16 16 22 17V3Q16 2 12 5V19"/></svg>漫画生成
             </button>
             <button type="button" aria-controls="games" aria-pressed="false">
@@ -109,7 +112,41 @@
               <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M9 2V7M15 2V7M5 7H19M6 7V10A6 6 0 0 0 18 10V7M12 16V19"/></svg>插件
             </button>
           </div>
-          <ol id="comics" aria-label="漫画生成" reversed>
+          <ol id="tools" aria-label="AI 工具" reversed>
+            <li value="9"><button class="pick" type="button" data-key="bananalens" aria-pressed="false">
+              <span class="ico"><svg viewBox="0 0 120 90" aria-hidden="true">
+                <g class="s-ink" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="f-must" d="M8 57Q58 71 70 15l-2-8 8-2 4 11Q96 68 43 78 19 80 7 63Z"/>
+                  <path class="f-none" d="M19 65Q56 74 70 33M69 12l8-2M10 59l3 5"/>
+                  <path class="f-bean" d="M89 58l20 18q5 6-3 10L83 64Z"/>
+                  <circle class="f-paper" cx="74" cy="47" r="26"/>
+                  <circle class="f-water2" cx="74" cy="47" r="20"/>
+                  <path class="f-white" d="M73 32Q74 45 86 46 74 47 73 60 71 47 60 46 71 45 73 32Z" stroke-width="2"/>
+                </g>
+              </svg></span>
+              <span><b>BananaLens</b><small>画风研究</small></span>
+            </button></li>
+            <li value="8"><button class="pick" type="button" data-key="manga-pen" aria-pressed="false">
+              <span class="ico"><svg viewBox="0 0 120 90" aria-hidden="true">
+                <g class="s-ink" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="f-water" d="M17 47h33l6 13v23H11V60Z"/>
+                  <path class="f-ink" d="M12 61h43v21H12Z"/>
+                  <rect class="f-paper" x="14" y="39" width="39" height="9" rx="2"/>
+                  <path class="f-none" d="M60 82q12-7 20-3t26-1"/>
+                  <path class="f-bean" d="M55 44 96 6q9-8 14 4L76 58Z"/>
+                  <path class="f-must" d="M56 41 40 52 34 77l26-6 17-14Z"/>
+                  <path class="f-none" d="m34 77 16-16m4-18 21 16"/>
+                  <circle class="f-ink" cx="51" cy="60" r="2.2"/>
+                </g>
+              </svg></span>
+              <span><b>Manga Pen</b><small>漫画笔刷</small></span>
+            </button></li>
+            <li value="7"><button class="pick" type="button" data-key="nano-flow" aria-pressed="false">
+              <span class="ico"><img src="assets/tools/boat.svg" alt=""></span>
+              <span><b>Nano Flow</b><small>命令行生图</small></span>
+            </button></li>
+          </ol>
+          <ol id="comics" aria-label="漫画生成" reversed hidden>
             <li value="6"><button class="pick" type="button" data-key="lookback" aria-pressed="false">
               <span class="ico" aria-hidden="true"><span class="book"></span></span>
               <span><b>蓦然回首</b><small>LOOK BACK</small></span>
@@ -209,11 +246,21 @@
       <p class="en" id="i-en"></p>
       <p class="desc" id="i-desc"></p>
       <div class="previews" id="previews" hidden></div>
+      <div id="flow-demo" hidden>
+        <img src="assets/tools/harbor.svg" alt="Nano Flow 扩展插画，月光下的橙色纸船">
+        <code>flow generate "橙色纸船" <span>-o boat.png</span></code>
+      </div>
       <ul class="chips" id="i-chips"></ul>
-      <a class="go" id="i-link" target="_blank" rel="noopener"><b id="i-action"></b><span id="i-host"></span></a>
+      <div class="actions">
+        <a class="go" id="i-link" target="_blank" rel="noopener"><b id="i-action"></b><span id="i-host"></span></a>
+        <a id="release" href="https://github.com/ToTXoX/nano-flow-cli/releases/latest" target="_blank" rel="noopener" hidden>下载正式版 ↗</a>
+      </div>
     </div>
     <noscript>
       <div class="nojs">
+        <a class="go" href="https://github.com/ToTXoX/BananaLens"><b>BananaLens</b><span>GitHub ↗</span></a>
+        <a class="go" href="https://github.com/ToTXoX/agent-manga-tools"><b>Manga Pen</b><span>GitHub ↗</span></a>
+        <a class="go" href="https://github.com/ToTXoX/nano-flow-cli"><b>Nano Flow</b><span>GitHub ↗</span></a>
         <a class="go" href="https://x.com/yygqdkqk/status/2132344631866393035"><b>蓦然回首</b><span>重庆篇 · X ↗</span></a>
         <a class="go" href="https://x.com/yygqdkqk/status/2131000495733190666"><b>JOJO 画风</b><span>教程 · X ↗</span></a>
         <a class="go" href="https://x.com/yygqdkqk/status/2130616614420930905"><b>咒术回战</b><span>分镜 · X ↗</span></a>

@@ -182,12 +182,12 @@ body {
 .pad { position: relative; width: 100%; }
 .inside { padding: 8cqw 6cqw 8cqw 31cqw; justify-content: center; gap: 0; }
 /* Keep the tabs in place even when the selected shelf has fewer items. */
-.shelves { min-height: 92cqw; }
-.switcher { display: flex; gap: 1cqw; margin-inline: 1cqw; }
+.shelves { min-height: 98cqw; }
+.switcher { display: flex; gap: .8cqw; margin-inline: 1cqw; }
 .switcher button {
-  flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: .9cqw;
-  padding: 2.6cqw 0; border: .6cqw solid var(--ink); border-bottom: 0; border-radius: 1.6cqw 1.6cqw 0 0;
-  font: 900 3.6cqw/1 var(--f-cn); white-space: nowrap;
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqw;
+  padding: 1.8cqw 0; border: .6cqw solid var(--ink); border-bottom: 0; border-radius: 1.6cqw 1.6cqw 0 0;
+  font: 900 3.45cqw/1 var(--f-cn); white-space: nowrap;
   color: var(--ink); background: var(--kraft); cursor: pointer;
 }
 .switcher svg { width: 4.4cqw; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
@@ -214,6 +214,11 @@ body {
 }
 .pick .ico { cursor: default; display: block; height: 17cqw; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .pick .ico svg { display: block; width: 100%; height: 100%; filter: drop-shadow(.4cqw .3cqw 0 rgba(107,92,72,.3)); }
+#tools .ico img { display: block; height: 96%; margin: auto; transform: rotate(-6deg); }
+#tools .pick { grid-template-columns: 21cqw minmax(0, 1fr); gap: 2cqw; }
+#tools .pick > span:last-child { padding-inline: 1.8cqw; }
+#tools .pick b { font: 900 3.95cqw/1.35 var(--f-round); letter-spacing: -.025em; }
+#tools .pick small { font-size: 2.7cqw; }
 /* A pair of paperbacks, with the revised drawing on the front cover. */
 #comics .ico { display: grid; place-items: end center; padding: 0 2cqw .7cqw 0; }
 #comics .pick > span:last-child { padding-inline: 2cqw; }
@@ -293,7 +298,15 @@ body {
 .nojs { display: grid; gap: 8px; margin-top: 16px; }
 
 /* Drafts on the note, full pages in the native modal. */
-.detail:has(.previews:not([hidden])) .en { color: var(--bean); letter-spacing: .1em; }
+.detail:is(.tool, :has(.previews:not([hidden]))) .en { color: var(--bean); letter-spacing: .1em; }
+.detail.tool h2 { font: 900 clamp(32px, 4.4vw, 50px)/1.15 var(--f-round); letter-spacing: -.025em; }
+.detail.tool .en { letter-spacing: .05em; }
+.actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 20px; }
+#release { font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+#flow-demo { width: 100%; background: var(--ink); color: var(--white); border-radius: 5px; overflow: hidden; }
+#flow-demo img { display: block; width: 100%; height: auto; }
+#flow-demo code { display: block; padding: 12px; font: 500 13px/1.55 var(--f-mono); }
+#flow-demo code span { white-space: nowrap; }
 .previews:not([hidden]) { display: flex; gap: 16px; width: 100%; }
 .previews button {
   flex: 1; min-width: 0; position: relative; background: var(--white); border: 0;
@@ -397,13 +410,21 @@ body:has(.viewer[open]) { overflow: hidden; }
   .inside .go { margin-top: 3cqw; gap: 3cqw; padding: 3cqw 4cqw; box-shadow: 1cqw 1.2cqw 0 var(--mustard); }
   .inside .go b { font-size: 4cqw; }
   .inside .go span { font-size: 3cqw; }
-  .inside .detail:has(.previews:not([hidden])) { gap: 2cqw; padding: 6cqw 4cqw 5cqw; }
-  .inside .detail:has(.previews:not([hidden])) .desc { font-size: 4.5cqw; line-height: 1.4; }
+  .inside .detail:is(.tool, :has(.previews:not([hidden]))) { gap: 2cqw; padding: 6cqw 4cqw 5cqw; }
+  .inside .detail:is(.tool, :has(.previews:not([hidden]))) .desc { font-size: 4.5cqw; line-height: 1.4; }
+  .inside .detail.tool h2 { font-size: 8cqw; }
+  .inside .detail.tool .en { font-size: 2.8cqw; }
+  .inside .actions { gap: 2cqw; }
+  .inside .tool .go { padding-inline: 2.6cqw; gap: 1.8cqw; }
+  .inside .tool .go b { letter-spacing: .06em; margin: 0; }
+  .inside #release { font-size: 3.25cqw; }
+  .inside #flow-demo code { padding: 2cqw; font-size: 3.5cqw; }
+  .inside .actions:has(#release:not([hidden])) .go b { display: none; }
   .inside .previews { gap: 2cqw; }
   .inside .previews button { padding: 1cqw 1cqw .3cqw; font-size: 2.9cqw; }
   .inside .previews button::after { right: 1cqw; bottom: .8cqw; font-size: 3cqw; }
   .inside .previews img { height: 30cqw; }
-  .inside .previews + .chips:empty + .go { margin-top: 1.2cqw; }
+  .inside .chips:empty + .actions .go { margin-top: 1.2cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
